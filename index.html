@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orchard – vocabulary that grows back</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Orchard</h1>
+  <p>Plant a word. When it falls, pick it up and learn it again.</p>
+</header>
+<main>
+  <section class="stage" aria-label="Your tree">
+    <svg id="tree" viewBox="0 0 600 520" role="img" aria-label="Apple tree with your words"></svg>
+    <p id="msg" role="status" aria-live="polite"></p>
+  </section>
+  <aside>
+    <form id="add" class="card">
+      <h2>Plant a word</h2>
+      <label>Word <input id="word" required autocomplete="off"></label>
+      <label>Definition <textarea id="def" rows="3" placeholder="Write your own, or look it up"></textarea></label>
+      <div class="row">
+        <button type="button" id="lookup" class="ghost">Look up definition</button>
+      </div>
+      <div class="row">
+        <select id="topic" aria-label="Topic for random word"></select>
+        <button type="button" id="random" class="ghost">Random word</button>
+      </div>
+      <button type="submit">Plant word</button>
+    </form>
+    <section class="card">
+      <h2>On the tree</h2>
+      <ul id="status"></ul>
+      <label>Timing
+        <select id="preset">
+          <option value="demo">Demo: 15s, 30s, 45s</option>
+          <option value="daily">Daily: 1, 3, 7 days</option>
+          <option value="relaxed">Relaxed: 2, 5, 14 days</option>
+        </select>
+      </label>
+      <p class="hint">Timing applies to words planted or picked up from now on.</p>
+    </section>
+    <section class="card">
+      <h2>Learned (last 50)</h2>
+      <ol id="learned"></ol>
+    </section>
+  </aside>
+</main>
+<dialog id="dlg">
+  <p id="dlg-kind"></p>
+  <h2 id="dlg-word"></h2>
+  <p id="dlg-def"></p>
+  <button id="dlg-ok">Got it</button>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
